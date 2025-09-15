@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f16">
+  <title>VidFetch — Universal Social Video Downloader</title>
+  <meta name="description" content="Paste any social media video link (YouTube, Instagram, Facebook, Twitter/X, TikTok, etc.) and get clean download options. Free, fast, and secure UI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="VidFetch Home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>
+          <div class="brand-name">VidFetch</div>
+          <div class="brand-sub">universal downloader</div>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary Navigation">
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <ul class="nav-menu" id="nav-menu" role="menu">
+          <li role="none"><a class="nav-link active" role="menuitem" href="./">Home</a></li>
+          <li role="none"><a class="nav-link" role="menuitem" href="pages/about.html"><span class="dot"></span>About Us</a></li>
+          <li role="none"><a class="nav-link" role="menuitem" href="pages/contact.html"><span class="dot"></span>Contact Us</a></li>
+          <li role="none"><a class="nav-link" role="menuitem" href="pages/blog.html"><span class="dot"></span>Blog</a></li>
+          
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn" href="#how" aria-label="How it works">How it works</a>
+        <a class="btn primary" href="#download">Get Started</a>
+      </div>
+    </div>
+    <div class="aurora" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="download">
+      <div class="container">
+        <span class="badge">Free</span>
+        <span class="badge">Fast</span>
+        <span class="badge">Secure UI</span>
+
+        <h1>Paste any social video link. Get clean download options.</h1>
+        <p class="lead">Paste links from YouTube, Instagram, Facebook, X/Twitter, TikTok and more — we will show clean, safe download options.</p>
+
+        <form id="download-form" class="download-form" novalidate>
+          <div class="input-wrap">
+            <input type="url" id="video-url" placeholder="Paste video URL here (e.g. https://www.youtube.com/watch?v=...)" required aria-label="Video URL input" />
+            <button type="button" class="btn icon-btn" id="paste-btn" aria-label="Paste from clipboard">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 3h8a2 2 0 0 1 2 2v1h-2V5H8v1H6V5a2 2 0 0 1 2-2z" fill="currentColor"/>
+                <path d="M6 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8zm2 0h8v10H8V8z" fill="currentColor"/>
+              </svg>
+            </button>
+            <button type="submit" class="btn primary" aria-label="Get download options">Get Download</button>
+          </div>
+          <div class="helper">Supported: YouTube, Instagram, Facebook, X/Twitter, TikTok, Vimeo, Reddit, and more.</div>
+        </form>
+
+        <div class="social-icons" aria-label="Supported platforms">
+          <div class="social-icon yt" title="YouTube"><img alt="YouTube" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg" /></div>
+          <div class="social-icon ig" title="Instagram"><img alt="Instagram" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg" /></div>
+          <div class="social-icon fb" title="Facebook"><img alt="Facebook" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg" /></div>
+          <div class="social-icon tw" title="Twitter/X"><img alt="X" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg" /></div>
+          <div class="social-icon tt" title="TikTok"><img alt="TikTok" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg" /></div>
+          <div class="social-icon vi" title="Vimeo"><img alt="Vimeo" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/vimeo.svg" /></div>
+          <div class="social-icon rd" title="Reddit"><img alt="Reddit" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/reddit.svg" /></div>
+          <div class="social-icon dm" title="Dailymotion"><img alt="Dailymotion" src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/dailymotion.svg" /></div>
+        </div>
+
+        <section id="results" class="results hidden" aria-live="polite" aria-label="Download results">
+          <div class="card">
+            <div class="results-head">
+              <div class="platform-pill" id="platform-pill">Unknown</div>
+              <div class="url-mini" id="url-mini"></div>
+            </div>
+
+            <div class="primary-actions">
+              <a id="open-original" class="btn" target="_blank" rel="noopener">Open Original</a>
+              <button id="primary-download" class="btn primary">Download</button>
+            </div>
+
+            <div class="thumb-wrap" aria-label="Video thumbnail">
+              <img id="thumb" alt="Video thumbnail preview" />
+            </div>
+
+            <div class="qualities" id="qualities" aria-label="Download qualities"></div>
+
+            <div class="note">
+              Legal: Downloading may violate platform Terms in some regions. Ensure you follow local laws and platform policies. This UI is for educational/demo use only.
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <h2>Why VidFetch?</h2>
+        <ul class="feature-grid">
+          <li class="feature">
+            <div class="f-icon">⚡</div>
+            <h3>Fast UI</h3>
+            <p>Sleek glass header, light animations, and minimal clicks for a fast experience.</p>
+          </li>
+          <li class="feature">
+            <div class="f-icon">🛡️</div>
+            <h3>Clean & Safe</h3>
+            <p>Open the original link or use the built‑in downloader with sensible fallbacks.</p>
+          </li>
+          <li class="feature">
+            <div class="f-icon">🌐</div>
+            <h3>Multi-Platform</h3>
+            <p>Popular social sites are auto‑detected and the best download route is selected.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section alt" id="how">
+      <div class="container">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Copy the URL of the video you want.</li>
+          <li>Paste it into the input above and click Get Download.</li>
+          <li>Use “Open Original” or click Download to fetch the video.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="f-brand">
+        <span class="logo small" aria-hidden="true"></span>
+        <strong>VidFetch</strong>
+      </div>
+      <nav class="footer-nav">
+        <a href="pages/terms.html">Terms & Conditions</a>
+        <a href="pages/privacy.html">Privacy Policy</a>
+        <a href="pages/dmca.html">DMCA</a>
+        <a href="pages/cookies.html">Cookie Policy</a>
+      </nav>
+      <div class="copy">© <span id="year"></span> VidFetch. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
